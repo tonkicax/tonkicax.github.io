@@ -1,0 +1,14 @@
+@font-face {
+    font-family: 'Volter';
+    src: url('volter.ttf') format('truetype');
+    font-display: swap;
+}
+
+body {
+    font-family: 'Volter', monospace;
+    font-size: 18px;
+}
+
+h1 {
+    font-size: 36px;
+}
