@@ -6,14 +6,15 @@
 <title>Materia en fuga: anatomía de un tercer cuerpo</title>
 <meta name="description" content="Exploración gráfica de las formas emergentes de la superposición del viento entre Los Vilos y Zadar.">
 <style>
-html,body{margin:0;min-height:100%;background:#fff;color:#111}
+html,body{margin:0;min-height:100%;background:#fff;color:#000}
+main{max-width:1120px;margin:0 auto;width:100%;box-sizing:border-box}
 </style>
 </head>
 <body>
 <main>
 <div id="materia-en-fuga-capas">
 <style>
-@font-face{font-family:Galmuri9;src:url('https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/Galmuri9.woff2') format('woff2');font-display:swap;font-weight:400}
+@import url('https://cdn.jsdelivr.net/npm/galmuri/dist/galmuri.css');
 #materia-en-fuga-capas{font:14px/1.5 Galmuri9,ui-monospace,monospace;background:#fff;color:#111;display:grid;gap:12px;padding:10px;width:100%;min-width:0;box-sizing:border-box}
 #materia-en-fuga-capas *{box-sizing:border-box}
 #materia-en-fuga-capas h2,#materia-en-fuga-capas h3,#materia-en-fuga-capas p{margin:0;font-weight:400}
@@ -94,6 +95,7 @@ html,body{margin:0;min-height:100%;background:#fff;color:#111}
 #materia-en-fuga-capas .vc-live{max-width:410px;width:100%;margin:0;justify-self:center}
 #materia-en-fuga-capas .vc-data-line{display:flex;flex-wrap:wrap;gap:1px 14px;align-items:baseline}
 #materia-en-fuga-capas .vc-data-line #vc-period{flex-basis:100%;color:#111}
+#materia-en-fuga-capas .vc-data-line p:last-child{flex-basis:100%}
 #materia-en-fuga-capas .vc-data-line p{font-size:11px}
 #materia-en-fuga-capas .vc-section[aria-label="Calendario y archivo gráfico"]{max-width:650px}
 #materia-en-fuga-capas .vc-dates{max-width:650px;margin:0;gap:4px}
@@ -108,9 +110,40 @@ html,body{margin:0;min-height:100%;background:#fff;color:#111}
  #materia-en-fuga-capas .vc-dates{gap:3px}
 }
 
+
+/* Retícula editorial común · referencia: Puntos de llegada */
+#materia-en-fuga-capas{max-width:none;width:100%;margin:0;padding:14px;gap:14px;font-family:Galmuri9,monospace;font-size:15px;line-height:1.2;color:#000;text-align:left;color-scheme:light}
+#materia-en-fuga-capas h1,#materia-en-fuga-capas h2,#materia-en-fuga-capas h3,#materia-en-fuga-capas p{margin:0;font-family:inherit;font-weight:400;color:#000}
+#materia-en-fuga-capas a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+#materia-en-fuga-capas .vc-editorial-header{display:grid;gap:6px;min-width:0;padding-right:12px;margin:0}
+#materia-en-fuga-capas .vc-back{justify-self:start;font-size:13px;line-height:1.2;margin-bottom:6px}
+#materia-en-fuga-capas .vc-back a{text-decoration:none}
+#materia-en-fuga-capas .vc-back a:hover{text-decoration:underline}
+#materia-en-fuga-capas .vc-editorial-header h1{font-size:clamp(18px,3vw,25px);line-height:1.05}
+#materia-en-fuga-capas h2{font-size:clamp(18px,3vw,25px);line-height:1.05}
+#materia-en-fuga-capas h3{font-size:16px;line-height:1.1}
+#materia-en-fuga-capas .vc-subtitle{max-width:none;font-size:15px;line-height:1.2}
+#materia-en-fuga-capas .vc-editorial{max-width:70ch;display:grid;gap:.8em;font-size:15px;line-height:1.55;padding:2px 0 9px;margin:0 0 18px;min-width:0}
+#materia-en-fuga-capas .vc-editorial p{font-size:15px;line-height:1.55}
+#materia-en-fuga-capas .vc-stage-layout,#materia-en-fuga-capas .vc-section[aria-label="Calendario y archivo gráfico"]{font-size:14px;line-height:1.5}
+#materia-en-fuga-capas .vc-caption,#materia-en-fuga-capas .vc-data-line p,#materia-en-fuga-capas .vc-note{font-size:12px;line-height:1.2}
+#materia-en-fuga-capas .vc-data-line .vc-data-status{color:#555}
+#materia-en-fuga-capas .vc-section[aria-label="Metodología visual"]{max-width:650px}
+#materia-en-fuga-capas .vc-key-row dt,#materia-en-fuga-capas .vc-key-row dd{font-size:15px;line-height:1.55}
+#materia-en-fuga-capas .vc-note{overflow-wrap:anywhere;gap:7px}
+@media(max-width:390px){#materia-en-fuga-capas{padding:9px;gap:12px}}
+
 </style>
-<nav class="vc-back"><a href="archivovisual.html">← archivo visual</a></nav>
-<header class="vc-editorial-header"><h1>Materia en fuga: anatomía de un tercer cuerpo</h1><p class="vc-subtitle">Exploración gráfica de las formas emergentes de la superposición del viento entre Los Vilos y Zadar.</p></header>
+<header class="vc-editorial-header"><nav class="vc-back"><a href="archivovisual.html">← archivo visual</a></nav><h1>Materia en fuga: anatomía de un tercer cuerpo</h1><p class="vc-subtitle">Exploración gráfica de las formas emergentes de la superposición del viento entre Los Vilos y Zadar.</p></header>
+<section class="vc-editorial" aria-label="Sobre el proyecto">
+<p>Separadas por miles de kilómetros, Los Vilos y Zadar comparten una condición territorial: su relación con el mar y la presencia del viento como elemento del paisaje.</p>
+<p>En la costa dálmata, el viento forma parte del lenguaje cotidiano. La <i>bura</i>, fría, procedente del noreste y de ráfagas intensas, puede descender desde las montañas hacia el Adriático. El <i>jugo</i>, en cambio, procede en general del sureste y se caracteriza por su fuerza y persistencia. Ambos condicionan la relación cotidiana con el mar. <a href="#fuente-dhmz">[1]</a></p>
+<p>En el litoral de Chile centro-norte, los vientos de componente sur, asociados al anticiclón del Pacífico Sur, favorecen la surgencia marina, proceso que transporta aguas superficiales hacia mar abierto y permite el ascenso de aguas más frías y ricas en nutrientes. <a href="#fuente-ceaza">[2]</a> En Los Vilos, el viento se vincula con el contexto climático semiárido y costero de la Región de Coquimbo. <a href="#fuente-prc">[3]</a></p>
+<p>Este proyecto explora las posibilidades de traducir datos meteorológicos en un lenguaje gráfico generativo. A partir de la abstracción de ambos territorios, dos mantos de partículas se deforman, desplazan y superponen según la velocidad, dirección y ráfagas del viento en cada ciudad.</p>
+<p>La intersección genera un tercer territorio, efímero y cambiante, que existe únicamente a través de la visualización.</p>
+<p>Cada fecha del período consultado produce una composición que puede revisarse en un archivo gráfico móvil. La imagen en movimiento representa el cambio; la impresión fija, su registro.</p>
+<p>El proyecto propone una lectura comparativa de dos territorios geográficamente distantes, utilizando el viento como materia prima para la experimentación gráfica.</p>
+</section>
 <div class="vc-stage-layout">
 <div class="vc-cities">
 <button class="vc-city cursor-interaction" id="vc-city0" type="button" aria-pressed="false"><span class="vc-title"><i class="vc-chip"></i>Los Vilos<span class="vc-arrow" id="vc-arrow0" aria-hidden="true">↑</span></span><span class="vc-coordinates" aria-label="Latitud y longitud: −31,91292 · −71,50045">−31,91292 · −71,50045</span><span><span class="vc-speed" id="vc-speed0"></span> km/h</span><span class="vc-meta" id="vc-gust0"></span><span class="vc-meta" id="vc-dir0"></span><span class="vc-meta" id="vc-time0"></span></button>
@@ -122,16 +155,6 @@ html,body{margin:0;min-height:100%;background:#fff;color:#111}
 <div class="vc-data-line"><p class="vc-caption" id="vc-period" aria-live="polite"></p><p class="vc-caption vc-data-status" id="vc-data-status" role="status">Mostrando respaldo verificado del 23.12.2026 mientras se conecta a la fuente…</p><p class="vc-caption">Datos: <a href="#vc-sources">Open-Meteo · modelo meteorológico</a></p></div>
 
 <section class="vc-section" aria-label="Calendario y archivo gráfico"><div class="vc-heading"><h3 id="vc-calendar-title">Diciembre 2026</h3><span id="vc-date-range" class="vc-caption">09–22 dic</span><button type="button" class="vc-today cursor-interaction" id="vc-today" aria-pressed="true">Consulta</button></div><div class="vc-dates" id="vc-dates"></div><p class="vc-caption">Archivo gráfico · 14 días. Selecciona una fecha para actualizar el manto.</p></section>
-<section class="vc-section vc-editorial" aria-label="Sobre el proyecto">
-<h3>Sobre el proyecto</h3>
-<p>Separadas por miles de kilómetros, Los Vilos y Zadar comparten una condición territorial: su relación con el mar y la presencia del viento como elemento del paisaje.</p>
-<p>En la costa dálmata, el viento forma parte del lenguaje cotidiano. La <i>bura</i>, fría, procedente del noreste y de ráfagas intensas, puede descender desde las montañas hacia el Adriático. El <i>jugo</i>, en cambio, procede en general del sureste y se caracteriza por su fuerza y persistencia. Ambos condicionan la relación cotidiana con el mar. <a href="#fuente-dhmz">[1]</a></p>
-<p>En el litoral de Chile centro-norte, los vientos de componente sur, asociados al anticiclón del Pacífico Sur, favorecen la surgencia marina, proceso que transporta aguas superficiales hacia mar abierto y permite el ascenso de aguas más frías y ricas en nutrientes. <a href="#fuente-ceaza">[2]</a> En Los Vilos, el viento se vincula con el contexto climático semiárido y costero de la Región de Coquimbo. <a href="#fuente-prc">[3]</a></p>
-<p>Este proyecto explora las posibilidades de traducir datos meteorológicos en un lenguaje gráfico generativo. A partir de la abstracción de ambos territorios, dos mantos de partículas se deforman, desplazan y superponen según la velocidad, dirección y ráfagas del viento en cada ciudad.</p>
-<p>La intersección genera un tercer territorio, efímero y cambiante, que existe únicamente a través de la visualización.</p>
-<p>Cada fecha del período consultado produce una composición que puede revisarse en un archivo gráfico móvil. La imagen en movimiento representa el cambio; la impresión fija, su registro.</p>
-<p>El proyecto propone una lectura comparativa de dos territorios geográficamente distantes, utilizando el viento como materia prima para la experimentación gráfica.</p>
-</section>
 <section class="vc-section" aria-label="Metodología visual">
 <h3>Del viento a la forma</h3>
 <dl class="vc-key">
