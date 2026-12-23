@@ -6,6 +6,23 @@
     <title>:-)</title>
     <link rel="stylesheet" href="style.css">
 </head>
+    <script>
+  const greeting = document.getElementById("greeting");
+  const text = greeting.textContent;
+
+  greeting.textContent = "";
+  let i = 0;
+
+  function typeWriter() {
+    if (i < text.length) {
+      greeting.textContent += text.charAt(i);
+      i++;
+      setTimeout(typeWriter, 120);
+    }
+  }
+
+  typeWriter();
+</script>
 <body>
     <h1>Pozdrav, svijete!</h1>
     <p>:-)</p>
