@@ -7,17 +7,41 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>archivo visual</title>
     <link rel="stylesheet" href="style.css">
+
+    <style>
+        .archivo-lista {
+            align-self: stretch;
+            margin-left: 183px;
+            margin-right: 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            text-align: left;
+            gap: 8px;
+        }
+
+        @media (max-width: 600px) {
+            .archivo-lista {
+                margin-left: 24px;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-<a href="puntos-de-llegada.html">
-    Puntos de llegada: 1952
-</a>
-    <a href="materia-en-fuga.html">
-  Materia en fuga: anatomía de un tercer cuerpo
-</a>
-    
+    <div class="archivo-lista">
+
+        <a href="puntos-de-llegada.html">
+            Puntos de llegada: 1952
+        </a>
+
+        <a href="materia-en-fuga.html">
+            Materia en fuga: anatomía de un tercer cuerpo
+        </a>
+
+    </div>
+
     <nav class="menu">
         <a href="index.html">← inicio</a>
         <a href="archivovisual.html">archivo visual</a>
