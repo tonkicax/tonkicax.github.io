@@ -56,13 +56,10 @@ html,body{margin:0;min-height:100%;background:#fff;color:#111}
 
 #materia-en-fuga-capas .vc-view{min-width:0;margin:0 auto;display:grid;gap:6px}
 #materia-en-fuga-capas .vc-live{width:100%;max-width:750px}
-#materia-en-fuga-capas .vc-print{width:100%;max-width:520px}
-#materia-en-fuga-capas .vc-print-section{display:grid;gap:6px;padding:8px 0 2px}
 #materia-en-fuga-capas .vc-view figcaption{font-size:13px;line-height:1.5;text-align:center}
 #materia-en-fuga-capas .vc-view canvas{width:100%;height:auto;display:block}
 #materia-en-fuga-capas .vc-today{padding:5px 9px;font-size:12px;min-height:36px;margin-left:auto}
 #materia-en-fuga-capas .vc-today[aria-pressed="true"]{background:#111;color:#fff}
-@media(max-width:540px){#materia-en-fuga-capas .vc-print{width:86%}#materia-en-fuga-capas .vc-view figcaption{font-size:12px;white-space:nowrap}}
 #materia-en-fuga-capas .vc-intersection{display:flex;justify-content:flex-start;padding:7px 0;border-top:1px solid #ddd}
 #materia-en-fuga-capas .vc-third{display:flex;align-items:center;gap:7px;font-size:13px;padding:7px 10px;min-height:44px;text-align:left}
 #materia-en-fuga-capas .vc-third-chip{width:12px;height:12px;background:rgba(25,25,25,.32);display:inline-block;flex:none}
@@ -78,16 +75,53 @@ html,body{margin:0;min-height:100%;background:#fff;color:#111}
 #materia-en-fuga-capas .vc-date-range{font-size:12px}
 #materia-en-fuga-capas button:focus-visible{outline:2px solid #111;outline-offset:3px}
 @media(max-width:480px){#materia-en-fuga-capas{padding:12px 7px 24px}}
+
+/* Diagramación compacta · navegación y alineación editorial */
+#materia-en-fuga-capas{max-width:750px;margin:0 auto;padding:16px 15px 26px;gap:10px;text-align:left}
+#materia-en-fuga-capas .vc-back{font-size:13px;line-height:1.5}
+#materia-en-fuga-capas .vc-back a{text-decoration:none}
+#materia-en-fuga-capas .vc-back a:hover{text-decoration:underline}
+#materia-en-fuga-capas .vc-editorial-header{margin:0 0 5px;gap:6px;text-align:left}
+#materia-en-fuga-capas h1{font-size:clamp(20px,3vw,25px);line-height:1.35;text-align:left}
+#materia-en-fuga-capas .vc-subtitle{max-width:680px}
+#materia-en-fuga-capas .vc-stage-layout{display:grid;grid-template-columns:minmax(190px,220px) minmax(0,410px);gap:20px;align-items:center;justify-content:start}
+#materia-en-fuga-capas .vc-cities{grid-template-columns:minmax(0,1fr);gap:7px;align-self:center}
+#materia-en-fuga-capas .vc-city{padding:7px 9px;gap:1px;line-height:1.35}
+#materia-en-fuga-capas .vc-city .vc-coordinates{margin:1px 0 3px}
+#materia-en-fuga-capas .vc-city .vc-speed{font-size:20px}
+#materia-en-fuga-capas .vc-intersection{padding:0;border:0}
+#materia-en-fuga-capas .vc-third{width:100%;min-height:37px;padding:7px 8px;font-size:12px}
+#materia-en-fuga-capas .vc-live{max-width:410px;width:100%;margin:0;justify-self:center}
+#materia-en-fuga-capas .vc-data-line{display:flex;flex-wrap:wrap;gap:1px 14px;align-items:baseline}
+#materia-en-fuga-capas .vc-data-line #vc-period{flex-basis:100%;color:#111}
+#materia-en-fuga-capas .vc-data-line p{font-size:11px}
+#materia-en-fuga-capas .vc-section[aria-label="Calendario y archivo gráfico"]{max-width:650px}
+#materia-en-fuga-capas .vc-dates{max-width:650px;margin:0;gap:4px}
+#materia-en-fuga-capas .vc-day canvas{width:100%;max-height:58px;object-fit:contain}
+#materia-en-fuga-capas .vc-editorial{margin-top:6px}
+@media(max-width:580px){
+ #materia-en-fuga-capas{padding:12px 8px 24px}
+ #materia-en-fuga-capas .vc-stage-layout{grid-template-columns:minmax(0,1fr);gap:9px}
+ #materia-en-fuga-capas .vc-cities{max-width:100%;grid-template-columns:1fr}
+ #materia-en-fuga-capas .vc-live{max-width:340px}
+ #materia-en-fuga-capas .vc-third{min-height:44px}
+ #materia-en-fuga-capas .vc-dates{gap:3px}
+}
+
 </style>
+<nav class="vc-back"><a href="archivovisual.html">← archivo visual</a></nav>
 <header class="vc-editorial-header"><h1>Materia en fuga: anatomía de un tercer cuerpo</h1><p class="vc-subtitle">Exploración gráfica de las formas emergentes de la superposición del viento entre Los Vilos y Zadar.</p></header>
+<div class="vc-stage-layout">
 <div class="vc-cities">
 <button class="vc-city cursor-interaction" id="vc-city0" type="button" aria-pressed="false"><span class="vc-title"><i class="vc-chip"></i>Los Vilos<span class="vc-arrow" id="vc-arrow0" aria-hidden="true">↑</span></span><span class="vc-coordinates" aria-label="Latitud y longitud: −31,91292 · −71,50045">−31,91292 · −71,50045</span><span><span class="vc-speed" id="vc-speed0"></span> km/h</span><span class="vc-meta" id="vc-gust0"></span><span class="vc-meta" id="vc-dir0"></span><span class="vc-meta" id="vc-time0"></span></button>
 <button class="vc-city cursor-interaction" id="vc-city1" type="button" aria-pressed="false"><span class="vc-title"><i class="vc-chip"></i>Zadar<span class="vc-arrow" id="vc-arrow1" aria-hidden="true">↑</span></span><span class="vc-coordinates" aria-label="Latitud y longitud: 44,11578 · 15,22514">44,11578 · 15,22514</span><span><span class="vc-speed" id="vc-speed1"></span> km/h</span><span class="vc-meta" id="vc-gust1"></span><span class="vc-meta" id="vc-dir1"></span><span class="vc-meta" id="vc-time1"></span></button>
+<div class="vc-intersection"><button type="button" id="vc-third" class="vc-third cursor-interaction" aria-pressed="false"><i class="vc-third-chip" aria-hidden="true"></i>Tercer cuerpo · Intersección</button></div>
 </div>
-<p class="vc-caption" id="vc-period" aria-live="polite"></p><p class="vc-caption vc-data-status" id="vc-data-status" role="status">Mostrando respaldo verificado del 23.12.2026 mientras se conecta a la fuente…</p><p class="vc-caption">Datos: <a href="#vc-sources">Open-Meteo · modelo meteorológico</a></p>
-<figure class="vc-view vc-live"><figcaption><div class="vc-intersection"><button type="button" id="vc-third" class="vc-third cursor-interaction" aria-pressed="false"><i class="vc-third-chip" aria-hidden="true"></i>Tercer cuerpo · Intersección</button></div></figcaption><canvas id="vc-art" width="1000" height="820" class="cursor-interaction" role="img" aria-label="Mantos móviles de puntos con máxima densidad en la intersección y partículas desprendidas por el viento."></canvas></figure>
-<section class="vc-section" aria-label="Calendario y archivo gráfico"><div class="vc-heading"><h3 id="vc-calendar-title">Diciembre 2026</h3><span id="vc-date-range" class="vc-caption">09–22 dic</span><button type="button" class="vc-today cursor-interaction" id="vc-today" aria-pressed="true">Consulta</button></div><div class="vc-dates" id="vc-dates"></div><p class="vc-caption">Archivo gráfico · 14 días. Selecciona una fecha para ver su impresión.</p></section>
-<section class="vc-print-section" aria-label="Impresión del día"><figure class="vc-view vc-print"><figcaption id="vc-print-caption">Impresión fija</figcaption><canvas id="vc-still" width="1000" height="820" role="img" aria-label="Impresión gráfica fija del día seleccionado."></canvas></figure></section>
+<figure class="vc-view vc-live"><canvas id="vc-art" width="1000" height="820" class="cursor-interaction" role="img" aria-label="Mantos móviles de puntos con máxima densidad en la intersección y partículas desprendidas por el viento."></canvas></figure>
+</div>
+<div class="vc-data-line"><p class="vc-caption" id="vc-period" aria-live="polite"></p><p class="vc-caption vc-data-status" id="vc-data-status" role="status">Mostrando respaldo verificado del 23.12.2026 mientras se conecta a la fuente…</p><p class="vc-caption">Datos: <a href="#vc-sources">Open-Meteo · modelo meteorológico</a></p></div>
+
+<section class="vc-section" aria-label="Calendario y archivo gráfico"><div class="vc-heading"><h3 id="vc-calendar-title">Diciembre 2026</h3><span id="vc-date-range" class="vc-caption">09–22 dic</span><button type="button" class="vc-today cursor-interaction" id="vc-today" aria-pressed="true">Consulta</button></div><div class="vc-dates" id="vc-dates"></div><p class="vc-caption">Archivo gráfico · 14 días. Selecciona una fecha para actualizar el manto.</p></section>
 <section class="vc-section vc-editorial" aria-label="Sobre el proyecto">
 <h3>Sobre el proyecto</h3>
 <p>Separadas por miles de kilómetros, Los Vilos y Zadar comparten una condición territorial: su relación con el mar y la presencia del viento como elemento del paisaje.</p>
@@ -239,8 +273,6 @@ function chooseDate(i){
  active=i;tgt=data[i].w;const current=i===14,d=data[i];describeSource();
  buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));
  $('vc-today').setAttribute('aria-pressed',String(current));
- $('vc-print-caption').textContent='Impresión · '+shortDate(d.date)+'.'+d.date.slice(0,4);
- scene($('vc-still'),snapshot(tgt),snapshotTime,null);
  $('vc-period').textContent=current?(dataSource==='live'?'Ahora · ':'Consulta guardada · ')+longDate(d.date):longDate(d.date)+' · Máximas diarias';
  tgt.forEach((w,k)=>{
   $('vc-speed'+k).textContent=fmt.format(w.speed);
