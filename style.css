@@ -1,11 +1,7 @@
-@font-face {
-    font-family: 'Volter';
-    src: url('volter.ttf') format('truetype');
-    font-display: swap;
-}
+@import url('https://cdn.jsdelivr.net/npm/galmuri/dist/galmuri.css');
 
 body {
-    font-family: 'Volter', monospace;
+    font-family: 'Galmuri9', monospace;
     font-size: 18px;
     text-align: center;
     display: flex;
