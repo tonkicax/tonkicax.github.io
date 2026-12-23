@@ -6,30 +6,34 @@
     <title>:-)</title>
     <link rel="stylesheet" href="style.css">
 </head>
-    <script>
-  const greeting = document.getElementById("greeting");
-  const text = greeting.textContent;
-
-  greeting.textContent = "";
-  let i = 0;
-
-  function typeWriter() {
-    if (i < text.length) {
-      greeting.textContent += text.charAt(i);
-      i++;
-      setTimeout(typeWriter, 120);
-    }
-  }
-
-  typeWriter();
-</script>
 <body>
-    <h1>Pozdrav, svijete!</h1>
+
+    <h1 id="greeting">Pozdrav, svijete!</h1>
     <p>:-)</p>
-<nav class="menu">
-    <a href="archivovisual.html">archivo visual</a>
-    <a href="archivosonoro.html">archivo sonoro</a>
-    <a href="notas.html">notas</a>
-</nav>
+
+    <nav class="menu">
+        <a href="archivovisual.html">archivo visual</a>
+        <a href="archivosonoro.html">archivo sonoro</a>
+        <a href="notas.html">notas</a>
+    </nav>
+
+    <script>
+        const greeting = document.getElementById("greeting");
+        const text = greeting.textContent;
+
+        greeting.textContent = "";
+        let i = 0;
+
+        function typeWriter() {
+            if (i < text.length) {
+                greeting.textContent += text.charAt(i);
+                i++;
+                setTimeout(typeWriter, 120);
+            }
+        }
+
+        typeWriter();
+    </script>
+
 </body>
 </html>
