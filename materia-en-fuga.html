@@ -148,7 +148,7 @@ main{max-width:1120px;margin:0 auto;width:100%;box-sizing:border-box}
 <div class="vc-cities">
 <button class="vc-city cursor-interaction" id="vc-city0" type="button" aria-pressed="false"><span class="vc-title"><i class="vc-chip"></i>Los Vilos<span class="vc-arrow" id="vc-arrow0" aria-hidden="true">↑</span></span><span class="vc-coordinates" aria-label="Latitud y longitud: −31,91292 · −71,50045">−31,91292 · −71,50045</span><span><span class="vc-speed" id="vc-speed0"></span> km/h</span><span class="vc-meta" id="vc-gust0"></span><span class="vc-meta" id="vc-dir0"></span><span class="vc-meta" id="vc-time0"></span></button>
 <button class="vc-city cursor-interaction" id="vc-city1" type="button" aria-pressed="false"><span class="vc-title"><i class="vc-chip"></i>Zadar<span class="vc-arrow" id="vc-arrow1" aria-hidden="true">↑</span></span><span class="vc-coordinates" aria-label="Latitud y longitud: 44,11578 · 15,22514">44,11578 · 15,22514</span><span><span class="vc-speed" id="vc-speed1"></span> km/h</span><span class="vc-meta" id="vc-gust1"></span><span class="vc-meta" id="vc-dir1"></span><span class="vc-meta" id="vc-time1"></span></button>
-<div class="vc-intersection"><button type="button" id="vc-third" class="vc-third cursor-interaction" aria-pressed="false"><i class="vc-third-chip" aria-hidden="true"></i>Tercer cuerpo · Intersección</button></div>
+<div class="vc-intersection"><button type="button" id="vc-third" class="vc-third cursor-interaction" aria-pressed="true"><i class="vc-third-chip" aria-hidden="true"></i>Tercer cuerpo · Intersección</button></div>
 </div>
 <figure class="vc-view vc-live"><canvas id="vc-art" width="1000" height="820" class="cursor-interaction" role="img" aria-label="Mantos móviles de puntos con máxima densidad en la intersección y partículas desprendidas por el viento."></canvas></figure>
 </div>
@@ -258,7 +258,7 @@ function scene(target,wind,clock,selection){ctx=target.getContext('2d');ctx.setT
  for(let i=0;i<2;i++){if(selection&(1<<i)){path(shapes[i].r);ctx.strokeStyle='#111';ctx.lineWidth=.85;ctx.lineJoin='round';ctx.stroke()}}
  return shapes
 }
-let active=14,selected=0,t=snapshotTime,tgt=data[active].w,wind=snapshot(tgt),shapes=[],last=0,raf=0;
+let active=14,selected=4,t=snapshotTime,tgt=data[active].w,wind=snapshot(tgt),shapes=[],last=0,raf=0;
 const fmt=new Intl.NumberFormat('es-CL',{minimumFractionDigits:1,maximumFractionDigits:1}),cardinals=['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSO','SO','OSO','O','ONO','NO','NNO'],reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
 function draw(){shapes=scene(canvas,wind,t,selected)}
 // Calendario: 14 fechas completas más una consulta actual independiente.
