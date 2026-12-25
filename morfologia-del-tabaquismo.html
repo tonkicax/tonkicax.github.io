@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Morfología del tabaquismo</title>
+<meta name="description" content="Una exploración generativa y comparativa del consumo de tabaco en Chile y Croacia.">
+<style>
+@import url('https://cdn.jsdelivr.net/npm/galmuri/dist/galmuri.css');
+html,body{margin:0;min-height:100%;background:#fff;color:#000}
+main{max-width:1120px;margin:0 auto;width:100%;box-sizing:border-box}
+#anatomia-ritual{font:15px/1.2 Galmuri9,monospace;display:grid;gap:14px;padding:14px;box-sizing:border-box;color:#000;color-scheme:light}
+#anatomia-ritual *{box-sizing:border-box}
+#anatomia-ritual p,#anatomia-ritual h1,#anatomia-ritual h2,#anatomia-ritual h3{margin:0;font-weight:400}
+#anatomia-ritual a{color:#111}
+#anatomia-ritual .back{font-size:13px;margin-bottom:6px}
+#anatomia-ritual .back a{text-decoration:none}
+#anatomia-ritual .back a:hover{text-decoration:underline}
+#anatomia-ritual header{display:grid;gap:6px;min-width:0}
+#anatomia-ritual h1,#anatomia-ritual h2{font-size:clamp(18px,3vw,25px);line-height:1.05}
+#anatomia-ritual h3{font-size:16px}
+#anatomia-ritual .editorial{max-width:70ch;display:grid;gap:.8em;line-height:1.55;padding:2px 0 9px;margin:0 0 18px}
+#anatomia-ritual .stage-layout{display:grid;grid-template-columns:minmax(0,450px) minmax(174px,200px);gap:20px;align-items:center;max-width:670px}
+#anatomia-ritual .layers{display:grid;gap:7px;align-self:center}
+#anatomia-ritual .layer-group{display:grid;gap:7px;margin:0;padding:0;border:0;min-width:0}
+#anatomia-ritual .layer-group legend{padding:0;margin:0 0 5px;font-size:12px}
+#anatomia-ritual .layer-group+.layer-group{margin-top:8px}
+#anatomia-ritual button{font:inherit;color:#111;background:#fff;border:1px solid #111;border-radius:0;cursor:pointer;min-width:0}
+#anatomia-ritual .layer{display:flex;align-items:center;gap:7px;padding:8px 9px;min-height:39px;text-align:left;font-size:14px;line-height:1.3}
+#anatomia-ritual .layer[aria-pressed="true"]{outline:2px solid #111;outline-offset:-2px;background:#eee}
+#anatomia-ritual .mark{width:10px;height:10px;flex:none;display:inline-block;border:1px solid #111}
+#anatomia-ritual .layer[aria-pressed="true"] .mark{background:#111}
+#anatomia-ritual #ri-hr[aria-pressed="true"] .mark{background:#888}
+#anatomia-ritual .layer:focus-visible,#anatomia-ritual button:focus-visible{outline:2px solid #111;outline-offset:3px}
+#anatomia-ritual figure{margin:0;width:100%;min-width:0;display:grid;gap:8px}
+#anatomia-ritual .ri-view{width:100%;aspect-ratio:450/420;display:grid;grid-template-columns: minmax(111px,125px) minmax(0,1fr);background:#fff;color:#111;min-width:0;position:relative;outline:1px solid #ddd;outline-offset:-1px}
+#anatomia-ritual .ri-data{align-self:start;display:grid;gap:8px;padding:10px 0 8px 9px;min-width:0;font:11px/1.25 ui-monospace,SFMono-Regular,Consolas,monospace;font-variant-numeric:tabular-nums}
+#anatomia-ritual .ri-metric{display:grid;gap:2px}
+#anatomia-ritual .ri-metric>div:first-child{color:#595959}
+#anatomia-ritual .ri-country{display:grid;grid-template-columns:7ch max-content;gap:.4ch;justify-content:start}
+#anatomia-ritual .ri-hr{color:#747474}
+#anatomia-ritual .ri-figure{position:relative;min-width:0;height:100%;min-height:0}
+#anatomia-ritual canvas{display:block;width:100%;height:100%;position:absolute;inset:0}
+#anatomia-ritual .ri-empty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:12px;pointer-events:none;font-size:12px}
+#anatomia-ritual .ri-empty[hidden]{display:none}
+#anatomia-ritual .figure-controls{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:12px}
+#anatomia-ritual .figure-controls button{padding:6px 8px}
+#anatomia-ritual .figure-controls label{display:flex;align-items:center;gap:4px}
+#anatomia-ritual .caption{font-size:12px;line-height:1.45;max-width:670px}
+#anatomia-ritual .section{border-top:1px solid #111;padding-top:11px;display:grid;gap:9px;max-width:670px;margin-top:8px}
+#anatomia-ritual .section[aria-label="Metodología visual"]{font-size:12px;line-height:1.45;gap:6px}
+#anatomia-ritual .section[aria-label="Metodología visual"] h3{font-size:13px}
+#anatomia-ritual .section[aria-label="Metodología visual"] .key-row{padding:6px 0;display:grid;grid-template-columns:82px minmax(0,1fr);gap:12px;align-items:center}
+#anatomia-ritual .section[aria-label="Metodología visual"] .key-row canvas{position:static;inset:auto;width:82px;height:auto;aspect-ratio:164/192;display:block;background:#fff}
+@media(max-width:480px){#anatomia-ritual .section[aria-label="Metodología visual"] .key-row{grid-template-columns:65px minmax(0,1fr);gap:8px}#anatomia-ritual .section[aria-label="Metodología visual"] .key-row canvas{width:65px}}
+#anatomia-ritual .section[aria-label="Metodología visual"] dd{margin-top:3px;line-height:1.45}
+#anatomia-ritual dl{margin:0;display:grid;gap:0}
+#anatomia-ritual dt{font-weight:400}
+#anatomia-ritual dd{margin:4px 0 0;line-height:1.55}
+#anatomia-ritual .key-row{padding:9px 0;border-top:1px solid #ddd}
+#anatomia-ritual .key-row:first-child{border:0}
+#anatomia-ritual footer{font-size:12px;line-height:1.45;overflow-wrap:anywhere}
+@media(max-width:580px){
+ #anatomia-ritual{padding:12px 8px 24px}
+ #anatomia-ritual .stage-layout{grid-template-columns:minmax(0,1fr);gap:12px;max-width:450px}
+ #anatomia-ritual .layer-group{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #anatomia-ritual .layer{min-height:44px;font-size:13px}
+ #anatomia-ritual .ri-view{aspect-ratio:450/420;min-height:300px;grid-template-columns:110px minmax(0,1fr)}
+}
+@media(max-width:350px){#anatomia-ritual .ri-view{grid-template-columns:104px minmax(0,1fr)}#anatomia-ritual .ri-data{padding-left:6px}}
+#anatomia-ritual .ri-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;max-width:670px}
+#anatomia-ritual .ri-fact{display:grid;gap:8px;border-top:1px solid #111;padding-top:9px;min-width:0}
+#anatomia-ritual .ri-fact[hidden],#anatomia-ritual .ri-facts[hidden]{display:none}
+#anatomia-ritual .ri-facts:has(.ri-fact[hidden]){grid-template-columns:1fr}
+#anatomia-ritual .ri-fact-actions{display:flex;gap:5px;align-items:center}
+#anatomia-ritual .ri-count{grid-column:1/-1;color:inherit;opacity:.85;white-space:nowrap;font-size:10px;padding:1px 0 3px}
+#anatomia-ritual #ri-notes{border:0;padding:6px 1px}
+
+#anatomia-ritual .ri-fact-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font:11px/1.3 ui-monospace,monospace}
+#anatomia-ritual .ri-fact-head button{padding:5px 7px;font-size:12px}
+#anatomia-ritual .ri-fact p{font-size:14px;line-height:1.5}
+#anatomia-ritual .ri-fact a{font-size:11px;line-height:1.4;overflow-wrap:anywhere}
+#anatomia-ritual .ri-data{text-transform:uppercase}
+@media(max-width:580px){#anatomia-ritual .ri-facts{grid-template-columns:1fr;max-width:450px}}
+</style>
+</head>
+<body><main>
+<div id="anatomia-ritual">
+<header>
+<nav class="back"><a href="archivovisual.html">← archivo visual</a></nav>
+<h1>Morfología del tabaquismo</h1>
+<p><i>Una exploración generativa y comparativa del consumo de tabaco en Chile y Croacia.</i></p>
+</header>
+<section class="editorial" aria-label="Sobre el proyecto">
+<p><i>Morfología del tabaquismo</i> es una exploración visual del consumo de tabaco en Chile y Croacia que encuentra en la animación su principal lenguaje. Los datos de ambos países convergen en una única membrana de partículas suspendidas, una figura que se pliega, se expande y se fractura.</p>
+<p>La pregunta nace de la curiosidad por conocer ambos países a través de sus hábitos cotidianos. Comparar una práctica presente en los dos contextos permite descubrir coincidencias y diferencias en sus formas de vida y explorar, desde el diseño, una dimensión de sus culturas.</p>
+<p>La riqueza de la figura reside en la manera en que cada indicador adquiere una expresión gráfica propia. Los fumadores y no fumadores construyen la trama de puntos llenos y huecos; la intensidad del consumo interviene en la torsión y el ritmo de la superficie, mientras que la mortalidad altera su continuidad. La precisión de la estructura de partículas contrasta con la fragilidad de la figura que construyen en conjunto.</p>
+<p>La pieza reúne estimaciones de prevalencia de la OMS (2024), registros históricos de intensidad del consumo (2012) y estimaciones de mortalidad del Tobacco Atlas (2023). En los tres indicadores, Croacia registra valores superiores a los de Chile: una mayor proporción de fumadores, un promedio histórico de cigarrillos diarios casi tres veces mayor y una mayor proporción de muertes atribuibles al tabaco. La animación traduce estas diferencias en variaciones de densidad, movimiento y estructura. <a href="#fuente-oms">[1]</a> <a href="#fuente-intensidad">[2]</a> <a href="#fuente-mortalidad">[3]</a></p>
+<p>La invitación es a explorar la pieza, a aislar sus capas y volver a reunirlas, observando las transformaciones que surgen de cada combinación. El ejercicio propone otra manera de acercarse a un fenómeno cotidiano y deja abierta la posibilidad de conocer otros aspectos de ambas sociedades a través de sus datos y su representación visual.</p>
+</section>
+<div class="stage-layout">
+<figure>
+<div class="ri-view">
+<div id="ri-data" class="ri-data" aria-live="polite"></div>
+<div class="ri-figure"><canvas id="ri-canvas" role="img" aria-label="Membrana de partículas compartida de Chile y Croacia"></canvas><div class="ri-empty" id="ri-empty" hidden>Activa un país y una categoría</div></div>
+</div>
+<div class="figure-controls"><button type="button" id="ri-play" aria-pressed="false">Pausar movimiento</button><button type="button" id="ri-notes" aria-label="Explorar puntos documentales">● Puntos documentales</button></div>
+</figure>
+<div class="layers">
+<fieldset class="layer-group"><legend>Países</legend>
+<button type="button" class="layer" id="ri-cl" aria-pressed="true"><span class="mark" aria-hidden="true"></span>Chile</button>
+<button type="button" class="layer" id="ri-hr" aria-pressed="true"><span class="mark" aria-hidden="true"></span>Croacia</button>
+</fieldset>
+<fieldset class="layer-group"><legend>Capas</legend>
+<button type="button" class="layer" id="ri-sm" aria-pressed="true"><span class="mark" aria-hidden="true"></span>Fumadores</button>
+<button type="button" class="layer" id="ri-ns" aria-pressed="true"><span class="mark" aria-hidden="true"></span>No fumadores</button>
+<button type="button" class="layer" id="ri-int" aria-pressed="true"><span class="mark" aria-hidden="true"></span>Intensidad del consumo</button>
+<button type="button" class="layer" id="ri-mort" aria-pressed="true"><span class="mark" aria-hidden="true"></span>Mortalidad</button>
+</fieldset>
+</div>
+
+</div>
+<div class="ri-facts" id="ri-facts" aria-live="polite" hidden>
+  <article class="ri-fact" id="ri-fact-cl" hidden><div class="ri-fact-head"><span id="ri-count-cl"></span><span class="ri-fact-actions"><button type="button" data-next="0">Otro dato →</button><button type="button" data-close="0" aria-label="Cerrar dato de Chile">×</button></span></div><p id="ri-text-cl"></p><a id="ri-source-cl" target="_blank" rel="noopener"></a></article>
+  <article class="ri-fact" id="ri-fact-hr" hidden><div class="ri-fact-head"><span id="ri-count-hr"></span><span class="ri-fact-actions"><button type="button" data-next="1">Otro dato →</button><button type="button" data-close="1" aria-label="Cerrar dato de Croacia">×</button></span></div><p id="ri-text-hr"></p><a id="ri-source-hr" target="_blank" rel="noopener"></a></article>
+</div>
+<p class="caption">Población total (2023): Chile 19.658.835 personas · Croacia 3.859.686 personas.<br>Población de 15 años y más (2024, ONU): Chile 16.411.448 · Croacia 3.335.756. Las cantidades junto a los porcentajes son estimaciones en personas, redondeadas al millar.</p>
+<section class="section" aria-label="Metodología visual">
+<h3>Del consumo a la forma</h3>
+<dl>
+<div class="key-row"><canvas id="ri-key0" width="164" height="192" aria-hidden="true"></canvas><div><dt>Prevalencia</dt><dd>Los puntos llenos representan a quienes fuman actualmente, a diario u ocasionalmente. Los puntos huecos representan el complemento de la prevalencia de fumadores actuales: personas de 15 años y más que no fuman en el momento de la medición. Los recuentos son estimaciones redondeadas, y los porcentajes se calculan dividiendo el número estimado de fumadores por la población de esa edad. No se incluye una capa independiente de abandono del tabaco. Cada país se representa mediante 3.000 partículas, una escala visual estandarizada, no un conteo de personas.</dd></div></div>
+<div class="key-row"><canvas id="ri-key1" width="164" height="192" aria-hidden="true"></canvas><div><dt>Intensidad</dt><dd>El promedio de cigarrillos diarios por fumador diario, según la estimación histórica, controla la torsión y el ritmo de la figura. Con ambos países activos se usa un promedio simple de sus intensidades como parámetro gráfico, no como estimación conjunta.</dd></div></div>
+<div class="key-row"><canvas id="ri-key2" width="164" height="192" aria-hidden="true"></canvas><div><dt>Mortalidad</dt><dd>La proporción de todas las muertes atribuibles al tabaco abre fracturas y separa segmentos de la superficie, además de dispersar sus bordes. La fragmentación es una interpretación gráfica: no elimina puntos ni equivale a un conteo de personas fallecidas.</dd></div></div>
+<div class="key-row"><canvas id="ri-key3" width="164" height="192" aria-hidden="true"></canvas><div><dt>Puntos documentales</dt><dd>Veinte anotaciones interactivas, diez por país, se desplazan con la superficie. Corresponden a distintos estudios y años; no representan cantidades de población. Al entrar aparece una anotación por país. Usa «Otro dato» para recorrerlas sin necesidad de seleccionar un punto en movimiento. También puedes tocar un punto oscuro de la figura o cerrar la anotación con ×.</dd></div></div>
+</dl>
+<p class="caption">Ambos sexos; prevalencia de 15 años y más. Chile: negro; Croacia: gris. Interpretación generativa, no simulación física ni epidemiológica.</p>
+</section>
+<footer class="section" id="fuentes">
+<h3>Fuentes y procedencia de los datos</h3>
+<p id="fuente-oms">[1] Prevalencia y número de fumadores (2024): OMS. <i><a href="https://www.who.int/publications/i/item/9789240116276">WHO global report on trends in prevalence of tobacco use 2000–2024 and projections 2025–2030</a></i> (2025), tabla A1.4: estimación de fumadores actuales de 15 años y más (Chile: 4.223.000; Croacia: 1.002.000). Población de referencia: <a href="https://population.un.org/wpp/">Naciones Unidas, World Population Prospects 2024</a>, población de 15 años y más a mitad de 2024 (<a href="https://statbase.org/data/chl-population-age-15-and-above/">Chile</a>; <a href="https://statbase.org/data/hrv-population-age-15-and-above/">Croacia</a>). Los no fumadores son la población de referencia menos los fumadores estimados; el porcentaje se calcula con esos recuentos, sin ajustar por edad. Las cantidades son aproximadas, no resultados de un censo; no existe un tamaño muestral único.</p>
+<p id="fuente-intensidad">[2] Intensidad (2012): Ng, M., et al. (2014). <i><a href="https://doi.org/10.1001/jama.2013.284692">Smoking prevalence and cigarette consumption in 187 countries, 1980–2012</a></i>. JAMA, 311(2), 183–192. Serie de consumo histórico (por fumador diario) de <a href="https://ourworldindata.org/grapher/consumption-per-smoker-per-day">IHME / Our World in Data</a>.</p>
+<p id="fuente-mortalidad">[3] Mortalidad (2023): Tobacco Atlas, <a href="https://tobaccoatlas.org/factsheets/chile/">Chile</a> y <a href="https://tobaccoatlas.org/factsheets/croatia/">Croacia</a>, GBD 2023.</p>
+<p>Población total (2023): <a href="https://data.worldbank.org/indicator/SP.POP.TOTL?locations=CL-HR">Banco Mundial</a>.</p>
+</footer>
+</div>
+<script>
+(()=>{
+const root=document.getElementById('anatomia-ritual'),$=s=>root.querySelector(s);
+const data=$('#ri-data'),play=$('#ri-play'),canvas=$('#ri-canvas'),ctx=canvas.getContext('2d'),empty=$('#ri-empty');
+const country=[$('#ri-cl'),$('#ri-hr')],sm=$('#ri-sm'),ns=$('#ri-ns'),intensity=$('#ri-int'),mortality=$('#ri-mort');
+const on=x=>x.getAttribute('aria-pressed')==='true';
+const pop15=[16411448,3335756],smokers=[4223000,1002000],prevalence=smokers.map((n,i)=>100*n/pop15[i]),cigs=[9.2,27.2],deaths=[7.77,15.45],ROWS=75,COLS=40,TAU=2*Math.PI,sin=Math.sin,cos=Math.cos;
+const clamp=(x,a,b)=>Math.min(b,Math.max(a,x)), fract=x=>x-Math.floor(x);
+let W=1,H=1,clock=0,last=0,raf=0,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+let target={p:prevalence.slice(),c:[1,1],s:1,n:1,i:1,m:1},now=JSON.parse(JSON.stringify(target));
+const enc='https://www.minsal.cl/minsal-presento-resultados-de-la-encavi-2023-2024-proporcionando-una-linea-base-crucial-para-futuras-evaluaciones-2/';
+const ens='https://www.eligenofumar.cl/wp-content/uploads/2015/04/Informe-ENS-2016-17-Consumo-de-Tabaco.pdf';
+const senda='https://www.senda.gob.cl/wp-content/uploads/2025/03/ENPE-2023.pdf#page=29';
+const gytscl='https://www.minsal.cl/encuesta-mundial-de-tabaco-uno-de-cada-tres-adolescentes-chilenos-reconoce-haber-consumido-tabaco-en-vapeador/';
+const gytshr='https://www.hzjz.hr/priopcenja-mediji/svjetsko-istrazivanje-o-uporabi-duhana-u-mladih/';
+const euro='https://www.drugsandalcohol.ie/41286/1/Attitudes_Europeans_Tobacco_Related_Products_SP539_report_en.pdf';
+const esp='https://www.hzjz.hr/wp-content/uploads/2025/11/Europsko-istrazivanje-o-pusenju-pijenju-i-uzimanju-droga_-publikacija.pdf';
+const tqs='https://www.hzjz.hr/wp-content/uploads/2016/02/TQS_EN_FINAL.pdf#page=24';
+const facts=[
+[
+['En la encuesta ENS 2016–2017, alrededor de la mitad de quienes fumaban había intentado dejarlo durante el año anterior.','MINSAL · ENS 2016–2017 (49,8%)',ens+'#page=24'],
+['Casi dos de cada tres fumadores querían dejar el cigarrillo en 2023–2024.','MINSAL · ENCAVI 2023–2024 (63,9%)',enc],
+['Entre escolares que habían fumado, la edad promedio de inicio era de 14 años en 2023.','SENDA · Encuesta escolar 2023 (14,1 años)',senda],
+['Uno de cada tres estudiantes de 13 a 15 años estuvo expuesto al humo del tabaco en su casa durante la última semana.','MINSAL · GYTS 2024 (34,5%)',gytscl],
+['Cuatro de cada diez estudiantes de 13 a 15 años vieron a alguien fumar en un espacio público cerrado durante la última semana.','MINSAL · GYTS 2024 (40,8%)',gytscl],
+['Cuatro de cada diez estudiantes de 13 a 15 años que fumaban habían intentado dejarlo durante el último año.','MINSAL · GYTS 2024 (41,2%)',gytscl],
+['Cerca de uno de cada cuatro estudiantes de 13 a 15 años había probado el tabaco alguna vez.','MINSAL · GYTS 2024 (23,3%)',gytscl],
+['Uno de cada tres adolescentes de 13 a 15 años había probado un vapeador alguna vez.','MINSAL · GYTS 2024',gytscl],
+['Más de la mitad de los escolares que habían fumado habían empezado antes de los 15 años.','SENDA · Encuesta escolar 2023 (56,3%)',senda],
+['En 2016–2017, cerca de uno de cada cuatro exfumadores señaló molestias o enfermedades como una de sus razones para dejar el cigarrillo.','MINSAL · ENS 2016–2017 (24,8%)',ens+'#page=33']
+],
+[
+['Nueve de cada diez personas que visitaron espacios públicos al aire libre vieron a alguien fumar en su última visita, entre quienes respondieron sí o no.','Eurobarómetro 539 · 2023 (90%)',euro+'#page=90'],
+['En 2023, la edad promedio en que se empezaba a fumar regularmente era de unos 19 años.','Eurobarómetro 539 · 2023 (19,35 años)',euro+'#page=71'],
+['Cerca de uno de cada tres estudiantes de 15 a 16 años había fumado durante el último mes.','HZJZ · ESPAD 2024 (32,1%)',esp+'#page=17'],
+['Dos de cada tres estudiantes de 15 a 16 años consideraban fácil conseguir cigarrillos.','ESPAD 2024 · Tabla 3a (67%)','https://www.observatoriodelainfancia.es/oia/esp/descargar.aspx?id=8997&tipo=documento#page=45'],
+['Uno de cada cinco adultos no fumadores estaba expuesto al humo del tabaco en su propia casa.','HZJZ · TQS 2014–2015 (21%)',tqs],
+['Seis de cada diez escolares fumadores de 13 a 15 años habían intentado dejarlo durante el último año.','HZJZ · GYTS 2016 (59,4%)',gytshr],
+['Solo cerca de uno de cada diez escolares fumadores de 13 a 15 años declaró haber recibido ayuda para dejar de fumar.','HZJZ · GYTS 2016 (11,7%)',gytshr],
+['Más de la mitad de los estudiantes de 13 a 15 años tenía al menos un padre o una madre que fumaba.','HZJZ · GYTS 2016 (53,9%)',gytshr],
+['Uno de cada cuatro estudiantes de 13 a 15 años pensaba que quienes fumaban tenían más amigos.','HZJZ · GYTS 2016 (27%)',gytshr],
+['Ocho de cada diez estudiantes de 13 a 15 años preferían que se prohibiera fumar en lugares públicos cerrados.','HZJZ · GYTS 2016 (82,8%)',gytshr]
+]];
+const ids=['cl','hr'],labels=['CHILE','CROACIA'],selected=[0,0];
+let hotspots=[];
+function updateFacts(){
+ for(let k=0;k<2;k++){
+  const id=ids[k],f=selected[k]===null?null:facts[k][selected[k]],active=on(country[k])&&f!==null;
+  $('#ri-fact-'+id).hidden=!active;
+  if(!active)continue;
+  $('#ri-count-'+id).textContent=labels[k]+' · '+String(selected[k]+1).padStart(2,'0')+'/'+facts[k].length;
+  $('#ri-text-'+id).textContent=f[0];
+  const link=$('#ri-source-'+id);link.textContent=f[1]+' ↗';link.href=f[2];
+ }
+ $('#ri-facts').hidden=!selected.some((n,k)=>n!==null&&on(country[k]));
+}
+function choose(k,i){selected[k]=i;updateFacts();draw(clock);}
+function clearNotes(){selected.fill(null);updateFacts();draw(clock);}
+function update(initial=false){
+ target={p:prevalence.slice(),c:country.map(c=>on(c)?1:0),s:on(sm)?1:0,n:on(ns)?1:0,i:on(intensity)?1:0,m:on(mortality)?1:0};
+ const fmt=(n,digits)=>n.toFixed(digits).replace('.',',');
+ const metrics=[
+  {active:target.s,label:'Fumadores',values:target.p.map(n=>fmt(n,1)+'%'),counts:smokers},
+  {active:target.n,label:'No fumadores',values:target.p.map(n=>fmt(100-n,1)+'%'),counts:pop15.map((x,i)=>x-smokers[i])},
+  {active:target.i,label:'Cigarros por día',values:cigs.map(n=>fmt(n,1))},
+  {active:target.m,label:'Muertes',values:deaths.map(n=>fmt(n,2)+'%')}
+ ];
+ data.innerHTML=metrics.filter(m=>m.active&&target.c.some(Boolean)).map(m=>'<div class="ri-metric"><div>'+m.label+'</div>'+m.values.map((v,j)=>target.c[j]?'<div class="ri-country '+(j?'ri-hr':'')+'"><span>'+['Chile','Croacia'][j]+'</span><span>'+v+'</span>'+(m.counts?'<span class="ri-count">≈ '+(Math.round(m.counts[j]/1000)*1000).toLocaleString('es-CL')+'</span>':'')+'</div>':'').join('')+'</div>').join('');
+ empty.hidden=country.some(on)&&(on(sm)||on(ns));updateFacts();
+ canvas.setAttribute('aria-label','Superficie compartida. '+target.p.map((p,i)=>(i===0?'Chile':'Croacia')+': '+p.toFixed(1)+'% fuma actualmente, capa '+(target.c[i]?'activa':'desactivada')).join('. ')+'. Erosión '+(target.m?'activa':'desactivada')+'. Ritmo según intensidad '+(target.i?'activo':'desactivado'));
+ if(initial||!playing){now=JSON.parse(JSON.stringify(target));draw(clock);}
+}
+function mesh(u,v,t,now){
+ const [a,b]=now.c,pa=now.p[0]/100,pb=now.p[1]/100;
+ const vol=(a*(now.s*pa+now.n*(1-pa))+b*(now.s*pb+now.n*(1-pb)))/2;
+ const iA=now.i*a*cigs[0]/30,iB=now.i*b*cigs[1]/30;
+ const env=(.20+.75*Math.pow(Math.max(0,sin(Math.PI*u)),.54))*(1.03-.16*u+.11*sin(u*11+.7));
+ const twist=u*TAU*(.79+.65*(iA+iB))+.32*sin(u*TAU*1.7-t*.32)
+ +1.5*(a*pa*sin(u*TAU+.8+t*.12)+b*pb*sin(u*TAU+2.8+t*.12))
+ +1.28*(iA*sin(u*TAU*1.6+.6+t*.26)+iB*sin(u*TAU*1.6+2.5+t*.26));
+ const sway=.13*sin(u*TAU*1.35+t*.29)+.11*iA*sin(u*TAU*1.25-t*.23)+.11*iB*sin(u*TAU*1.25-t*.23+2.1);
+ const spread=(.39+.48*Math.sqrt(Math.max(0,vol)))*env;
+ const curl=.24*sin(u*TAU*2.2+t*.3)*v*v+.10*sin(u*TAU*3+v*2.3-t*.35)*sin(Math.PI*(v+1)/2);
+ const x=sway+v*spread*cos(twist)-curl*spread*sin(twist);
+ const z=v*spread*sin(twist)+curl*spread*cos(twist)+.07*sin(u*TAU*2.1+t*.2);
+ const y=(u-.5)*1.83+.11*v*sin(u*TAU*1.5+.8+t*.25)+.11*v*v*sin(twist+.65);
+ const k=1/(1-.24*z);return [(x+.11*z)*k,y*k,z];
+}
+function field(u,v){return sin(22*u+1.5*sin(4.8*v+8*u))+.64*sin(31*u-5*v+1.3*cos(3*v))+.32*cos(12*v+22*u);}
+function erode(u,v,amount){
+ if(amount<.00001)return [u,v];
+ const f=field(u,v),e=.001,gu=(field(u+e,v)-field(u-e,v))/(2*e),gv=(field(u,v+e)-field(u,v-e))/(2*e);
+ const norm=Math.hypot(gu/18,gv/5)||1,direction=Math.tanh(f*13),local=.56+.44*sin(7.3*u-2.3*v+.6)**2;
+ const stress=direction*Math.exp(-Math.abs(f)*.65)*local;
+ const seam=Math.tanh(f*20), envelope=Math.pow(Math.max(0,sin(Math.PI*u)),.5);
+ const du=amount*(.095*stress*(gu/18)/norm+.045*seam)*envelope;
+ const dv=amount*(.29*stress*(gv/5)/norm+.105*seam*sin(10*u+3*v));
+ return [clamp(u+du,0,1),clamp(v+dv,-1.35,1.35)];
+}
+function draw(t){hotspots=renderSurface(t,ctx,W,H,now,true,false);}
+function renderSurface(t,ctx,W,H,now,showNotes,mini){
+ if(W<2||H<2)return [];
+ ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);const hotspots=[];
+ const scale=Math.min(H*.40,W*.45),dots=[];
+ const amount=now.m*(now.c[0]*deaths[0]+now.c[1]*deaths[1])/25;
+ for(let layer=0;layer<2;layer++){
+  const countryAlpha=now.c[layer];if(countryAlpha<.015)continue;
+  const smokerCount=Math.round(now.p[layer]*30);
+  for(let r=0;r<ROWS;r+=mini?2:1){
+   const u=(r+(layer===0?.22:.72))/ROWS;
+   for(let j=0;j<COLS;j+=mini?2:1){
+    const rankCol=j<20?(19-j)*2:(j-20)*2+1,rank=rankCol*ROWS+r,isSmoker=rank<smokerCount;
+    const alpha=countryAlpha*(isSmoker?now.s:now.n);if(alpha<.015)continue;
+    const v=((j+.5)/COLS)*2-1,[eu,ev]=erode(u,v,amount),q=mesh(eu,ev,t,now),center=mesh(u,0,t,now);
+    const edge=Math.pow(Math.abs(v),3),h=fract(sin((r+1)*127.1+(j+1)*311.7+layer*17.3)*43758.5453);
+    const fray=amount*edge*Math.pow(h,3)*(.24+.36*(.5+.5*sin(29*u+4*v)));
+    const edgeAngle=Math.atan2(q[1]-center[1],q[0]-center[0])+.7*sin(h*18+u*12);
+    const radius=Math.max(.38,Math.min(1.65,scale*.0056))*(.78+.22*(q[2]+.65))*(isSmoker?1.08:.82)*(mini?1.65:1);
+    dots.push({x:W*.5+(q[0]+fray*cos(edgeAngle))*scale,y:H*.5+(q[1]+fray*sin(edgeAngle))*scale,z:q[2],radius,layer,isSmoker,alpha,r,j});
+   }
+  }
+ }
+ dots.sort((a,b)=>a.z-b.z);
+ for(const p of dots){
+  const color=p.layer===0?'#111':'#747474';
+  ctx.fillStyle=ctx.strokeStyle=color;ctx.globalAlpha=p.alpha*(.80+.20*clamp((p.z+.7)/1.4,0,1));
+  ctx.lineWidth=Math.max(mini?.55:.35,p.radius*.55);ctx.beginPath();ctx.arc(p.x,p.y,p.radius,0,TAU);if(p.isSmoker)ctx.fill();else ctx.stroke();
+ }
+ ctx.globalAlpha=1;
+ if(!showNotes)return hotspots;
+ for(let k=0;k<2;k++){
+  const countryVisible=mini?now.c[k]>0:on(country[k]);
+  const smokersVisible=mini?now.s>0:on(sm),nonSmokersVisible=mini?now.n>0:on(ns);
+  if(!countryVisible||(!smokersVisible&&!nonSmokersVisible))continue;
+  const pool=dots.filter(d=>d.layer===k&&d.alpha>.15&&(d.isSmoker?smokersVisible:nonSmokersVisible));
+  for(let i=0;i<facts[k].length;i++){
+   const r=Math.floor(4+(i+.18+.63*fract(sin(i*91.3+k*21.1+2)*17373))*66/facts[k].length);
+   const j=Math.floor(3+fract(sin(i*113.7+k*37.4+8)*43758.5453)*34);
+   let d=null,dist=Infinity;
+   for(const a of pool){const cost=Math.abs(a.r-r)*5+Math.abs(a.j-j);if(cost<dist){dist=cost;d=a}}
+   if(!d)continue;
+   hotspots.push({x:d.x,y:d.y,k,i});
+   ctx.beginPath();ctx.arc(d.x,d.y,!mini&&selected[k]===i?4.2:2.9,0,TAU);ctx.fillStyle='#fff';ctx.fill();
+   ctx.beginPath();ctx.arc(d.x,d.y,!mini&&selected[k]===i?3:2.15,0,TAU);ctx.fillStyle='#080808';ctx.fill();
+   if(!mini&&selected[k]===i){ctx.beginPath();ctx.arc(d.x,d.y,5.5,0,TAU);ctx.strokeStyle='#111';ctx.lineWidth=.65;ctx.stroke()}
+  }
+ }
+ return hotspots;
+}
+function renderKeys(){
+ const base={p:prevalence.slice(),c:[1,1],s:1,n:1,i:0,m:0};
+ const frames=[base,{...base,i:1},{...base,m:1},base];
+ for(let i=0;i<frames.length;i++){
+  const thumb=$('#ri-key'+i);
+  if(!thumb)continue;
+  renderSurface(1.8,thumb.getContext('2d'),thumb.width,thumb.height,frames[i],i===3,true);
+ }
+}
+function resize(){const r=canvas.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;canvas.width=Math.max(1,Math.round(W*dpr));canvas.height=Math.max(1,Math.round(H*dpr));ctx.setTransform(dpr,0,0,dpr,0,0);draw(clock);}
+function rhythm(){const a=now.c[0],b=now.c[1];return .25+.10*now.i*(a*cigs[0]+b*cigs[1])/Math.max(1,a+b);}
+function tick(t){
+ if(!playing)return;
+ if(!last)last=t;
+ const dt=(t-last)/1000;if(dt<.04){raf=requestAnimationFrame(tick);return;}
+ last=t;const f=1-Math.exp(-dt*7);
+ for(let j=0;j<2;j++){now.p[j]+=(target.p[j]-now.p[j])*f;now.c[j]+=(target.c[j]-now.c[j])*f;}
+ for(const k of ['s','n','i','m'])now[k]+=(target[k]-now[k])*f;
+ clock+=Math.min(.06,dt)*rhythm();
+ draw(clock);raf=requestAnimationFrame(tick);
+}
+function button(){play.textContent=playing?'Pausar movimiento':'Reanudar movimiento';play.setAttribute('aria-pressed',String(!playing));}
+for(const x of [...country,sm,ns,intensity,mortality])x.addEventListener('click',()=>{
+ x.setAttribute('aria-pressed',String(!on(x)));
+ const k=country.indexOf(x);if(k>=0)selected[k]=on(x)?0:null;
+ if(!on(sm)&&!on(ns))selected.fill(null);
+ update();
+});
+root.querySelectorAll('[data-next]').forEach(b=>b.addEventListener('click',()=>{const k=+b.dataset.next;choose(k,((selected[k]??-1)+1)%facts[k].length)}));
+root.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>choose(+b.dataset.close,null)));
+$('#ri-notes').addEventListener('click',()=>{for(let k=0;k<2;k++)if(on(country[k])&&selected[k]===null)selected[k]=0;updateFacts();draw(clock);});
+root.addEventListener('keydown',e=>{if(e.key==='Escape')clearNotes()});
+canvas.addEventListener('click',e=>{
+ const b=canvas.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;let hit=null,dist=16;
+ for(const p of hotspots){const d=Math.hypot(p.x-x,p.y-y);if(d<dist){hit=p;dist=d}}
+ if(hit)choose(hit.k,hit.i);
+});
+play.addEventListener('click',()=>{playing=!playing;button();if(playing){last=0;raf=requestAnimationFrame(tick);}else{cancelAnimationFrame(raf);now=JSON.parse(JSON.stringify(target));draw(clock);}});
+new ResizeObserver(resize).observe(canvas);update(true);resize();renderKeys();button();if(playing)raf=requestAnimationFrame(tick);
+})();
+</script>
+</main></body></html>
