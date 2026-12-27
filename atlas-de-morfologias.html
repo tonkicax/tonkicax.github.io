@@ -546,7 +546,7 @@ main{max-width:1120px;margin:0 auto;width:100%;box-sizing:border-box}
       soundButton.setAttribute('aria-pressed',String(soundOn));
       soundButton.textContent=soundOn?'■ Silenciar sonido':'▷ Activar sonido';
       const n=activeDx.length+activeSub.length;
-      soundStatus.textContent=!soundOn?'Sonificación de las capas seleccionadas · audífonos recomendados.':n?'Pulsos generativos · '+n+' '+(n===1?'capa activa':'capas activas')+'.':'Sin capas activas · silencio.';
+      soundStatus.textContent=!soundOn?'Sonificación de las capas seleccionadas':n?'Pulsos generativos · '+n+' '+(n===1?'capa activa':'capas activas')+'.':'Sin capas activas · silencio.';
     }
     function syncSound(){
       if(sound){
