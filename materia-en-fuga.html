@@ -345,7 +345,7 @@ function draw(){shapes=scene(canvas,wind,t,selected);updateWindAudio()}
  }
  function refreshAudioStatus(){
   soundButton.setAttribute('aria-pressed',String(audioEnabled));soundButton.textContent=audioEnabled?'■ Silenciar sonido':'▷ Activar sonido';
-  soundStatus.textContent=audioEnabled?'Sonificación activa · '+(mixControl.value==='third'&&!(selected&4)?'activa la intersección para escuchar el tercer cuerpo.':'sigue la fecha y el movimiento de los mantos.'):'Sonificación de los datos · audífonos recomendados.';
+  soundStatus.textContent=audioEnabled?'Sonificación activa · '+(mixControl.value==='third'&&!(selected&4)?'activa la intersección para escuchar el tercer cuerpo.':'sigue la fecha y el movimiento de los mantos.'):'Sonificación de los datos';
  }
  soundButton.addEventListener('click',async()=>{
   if(audioBusy)return;
