@@ -133,6 +133,15 @@ main{max-width:1120px;margin:0 auto;width:100%;box-sizing:border-box}
 #materia-en-fuga-capas .vc-note{overflow-wrap:anywhere;gap:7px}
 @media(max-width:390px){#materia-en-fuga-capas{padding:9px;gap:12px}}
 
+#materia-en-fuga-capas .vc-section[aria-label="Metodología sonora"]{max-width:650px}
+#materia-en-fuga-capas .vc-audio{max-width:650px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:9px 0;border-top:1px solid #ddd;border-bottom:1px solid #ddd;font-size:12px}
+#materia-en-fuga-capas .vc-audio button{padding:6px 10px;min-height:36px}
+#materia-en-fuga-capas .vc-audio button[aria-pressed="true"]{background:#111;color:#fff}
+#materia-en-fuga-capas .vc-audio button:disabled{opacity:.55}
+#materia-en-fuga-capas .vc-audio label{display:flex;align-items:center;gap:6px}
+#materia-en-fuga-capas .vc-audio select{font:inherit;color:#111;background:#fff;border:1px solid #aaa;border-radius:0;min-height:32px;max-width:100%}
+#materia-en-fuga-capas .vc-audio input{width:86px;accent-color:#111}
+#materia-en-fuga-capas .vc-audio .vc-audio-note{flex-basis:100%;color:#555;font-size:12px}
 </style>
 <header class="vc-editorial-header"><nav class="vc-back"><a href="archivovisual.html">← archivo visual</a></nav><h1>Materia en fuga: anatomía de un tercer cuerpo</h1><p class="vc-subtitle">Exploración gráfica de las formas emergentes de la superposición del viento entre Los Vilos y Zadar.</p></header>
 <section class="vc-editorial" aria-label="Sobre el proyecto">
@@ -140,7 +149,7 @@ main{max-width:1120px;margin:0 auto;width:100%;box-sizing:border-box}
 <p>En la costa dálmata, el viento forma parte del lenguaje cotidiano. La <i>bura</i>, fría, procedente del noreste y de ráfagas intensas, puede descender desde las montañas hacia el Adriático. El <i>jugo</i>, en cambio, procede en general del sureste y se caracteriza por su fuerza y persistencia. Ambos condicionan la relación cotidiana con el mar. <a href="#fuente-dhmz">[1]</a></p>
 <p>En el litoral de Chile centro-norte, los vientos de componente sur, asociados al anticiclón del Pacífico Sur, favorecen la surgencia marina, proceso que transporta aguas superficiales hacia mar abierto y permite el ascenso de aguas más frías y ricas en nutrientes. <a href="#fuente-ceaza">[2]</a> En Los Vilos, el viento se vincula con el contexto climático semiárido y costero de la Región de Coquimbo. <a href="#fuente-prc">[3]</a></p>
 <p>Este proyecto explora las posibilidades de traducir datos meteorológicos en un lenguaje gráfico generativo. A partir de la abstracción de ambos territorios, dos mantos de partículas se deforman, desplazan y superponen según la velocidad, dirección y ráfagas del viento en cada ciudad.</p>
-<p>La intersección genera un tercer territorio, efímero y cambiante, que existe únicamente a través de la visualización.</p>
+<p>La intersección genera un tercer territorio, efímero y cambiante, que existe únicamente a través de la visualización. Una capa sonora opcional traduce esos mismos datos en texturas de ruido que se transforman junto a los mantos.</p>
 <p>Cada fecha del período consultado produce una composición que puede revisarse en un archivo gráfico móvil. La imagen en movimiento representa el cambio; la impresión fija, su registro.</p>
 <p>El proyecto propone una lectura comparativa de dos territorios geográficamente distantes, utilizando el viento como materia prima para la experimentación gráfica.</p>
 </section>
@@ -151,6 +160,12 @@ main{max-width:1120px;margin:0 auto;width:100%;box-sizing:border-box}
 <div class="vc-intersection"><button type="button" id="vc-third" class="vc-third cursor-interaction" aria-pressed="true"><i class="vc-third-chip" aria-hidden="true"></i>Tercer cuerpo · Intersección</button></div>
 </div>
 <figure class="vc-view vc-live"><canvas id="vc-art" width="1000" height="820" class="cursor-interaction" role="img" aria-label="Mantos móviles de puntos con máxima densidad en la intersección y partículas desprendidas por el viento."></canvas></figure>
+</div>
+<div class="vc-audio" aria-label="Capa sonora generativa">
+<button id="vc-sound" type="button" aria-pressed="false">▷ Activar sonido</button>
+<label>Escucha <select id="vc-audio-mix"><option value="all">Ambas + intersección</option><option value="0">Los Vilos</option><option value="1">Zadar</option><option value="third">Tercer cuerpo</option></select></label>
+<label>Volumen <input id="vc-volume" type="range" min="0" max="100" value="45" aria-label="Volumen de la capa sonora"></label>
+<p class="vc-audio-note" id="vc-audio-status" role="status">Sonificación de los datos · audífonos recomendados.</p>
 </div>
 <div class="vc-data-line"><p class="vc-caption" id="vc-period" aria-live="polite"></p><p class="vc-caption vc-data-status" id="vc-data-status" role="status">Mostrando respaldo verificado del 23.12.2026 mientras se conecta a la fuente…</p><p class="vc-caption">Datos: <a href="#vc-sources">Open-Meteo · modelo meteorológico</a></p></div>
 
@@ -165,6 +180,11 @@ main{max-width:1120px;margin:0 auto;width:100%;box-sizing:border-box}
 <div class="vc-key-row"><canvas id="vc-key4" width="170" height="139" aria-hidden="true"></canvas><div><dt>Tercer cuerpo</dt><dd>Las áreas compartidas por ambos mantos forman la intersección, donde se concentra la mayor densidad de puntos. Al seleccionarla, aparece una superficie gris translúcida.</dd></div></div>
 </dl>
 <p class="vc-caption">Interpretación generativa, no simulación física. Abstracción fija: 0,45. Separación inicial: 0. Las pequeñas imágenes explicativas son ejemplos gráficos, no registros meteorológicos adicionales.</p>
+</section>
+<section class="vc-section" aria-label="Metodología sonora">
+<h3>Del viento al sonido</h3>
+<p>La sonificación utiliza ruido sintetizado y filtrado en el navegador. La velocidad controla la intensidad y el brillo; la dirección desplaza la textura en el campo estéreo; y la diferencia entre la ráfaga y la velocidad modula su turbulencia. Los Vilos ocupa preferentemente el canal izquierdo y Zadar el derecho. El tercer cuerpo añade una textura central oscura cuya intensidad depende del área de intersección de los mantos animados.</p>
+<p class="vc-caption">Es una traducción artística de los datos, no una grabación acústica ni una reconstrucción física del viento. Al elegir una fecha se sonifican las máximas y la dirección dominante de ese día, no su secuencia horaria. En la mezcla general, la capa del tercer cuerpo sigue el interruptor de intersección; al escuchar solo el tercer cuerpo, se activa también su visualización.</p>
 </section>
 <footer id="vc-sources" class="vc-note">
 <h3>Fuentes y procedencia de los datos</h3>
@@ -260,7 +280,86 @@ function scene(target,wind,clock,selection){ctx=target.getContext('2d');ctx.setT
 }
 let active=14,selected=4,t=snapshotTime,tgt=data[active].w,wind=snapshot(tgt),shapes=[],last=0,raf=0;
 const fmt=new Intl.NumberFormat('es-CL',{minimumFractionDigits:1,maximumFractionDigits:1}),cardinals=['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSO','SO','OSO','O','ONO','NO','NNO'],reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
-function draw(){shapes=scene(canvas,wind,t,selected)}
+function draw(){shapes=scene(canvas,wind,t,selected);updateWindAudio()}
+ // Sonificación original: ruido filtrado, sin archivos externos ni música pregrabada.
+ let audio=null,audioEnabled=false,audioBusy=false,audioLast=-Infinity;
+ const soundButton=$('vc-sound'),mixControl=$('vc-audio-mix'),volumeControl=$('vc-volume'),soundStatus=$('vc-audio-status');
+ function buildWindAudio(){
+  const AC=window.AudioContext||window.webkitAudioContext;
+  if(!AC)throw new Error('Web Audio no disponible');
+  const ac=new AC();try{
+   const main=ac.createGain(),comp=ac.createDynamicsCompressor();
+   main.gain.value=0;comp.threshold.value=-15;comp.knee.value=14;comp.ratio.value=5;comp.attack.value=.01;comp.release.value=.3;
+   main.connect(comp);comp.connect(ac.destination);
+   function makeNoise(seed){
+    // Ruido correlacionado: mezcla de ruido blanco y rosado, con empalme circular.
+    const n=Math.floor(ac.sampleRate*12),buffer=ac.createBuffer(1,n,ac.sampleRate),d=buffer.getChannelData(0),r=rand(seed);
+    let b0=0,b1=0,b2=0;
+    for(let k=0;k<n;k++){const x=r()*2-1;b0=.99765*b0+x*.099046;b1=.963*b1+x*.2965164;b2=.57*b2+x*1.0526913;d[k]=(b0+b1+b2+x*.1848)*.18}
+    const len=Math.min(2048,Math.floor(n/4));
+    for(let k=0;k<len;k++){const f=k/(len-1);d[n-len+k]=d[n-len+k]*(1-f)+d[k]*f}
+    const src=ac.createBufferSource();src.buffer=buffer;src.loop=true;src.loopStart=len/ac.sampleRate;src.loopEnd=n/ac.sampleRate;src.start(0,seed%3);
+    return src;
+   }
+   function textureVoice(seed,third){
+    const source=makeNoise(seed),low=ac.createBiquadFilter(),high=ac.createBiquadFilter(),body=ac.createGain(),gustFilter=ac.createBiquadFilter(),gust=ac.createGain(),pan=ac.createStereoPanner?ac.createStereoPanner():ac.createGain();
+    high.type='highpass';high.frequency.value=third?55:85;low.type='lowpass';low.frequency.value=third?440:800;low.Q.value=.65;
+    gustFilter.type='bandpass';gustFilter.frequency.value=third?500:1250;gustFilter.Q.value=.85;body.gain.value=0;gust.gain.value=0;
+    source.connect(high);high.connect(low);low.connect(body);source.connect(gustFilter);gustFilter.connect(gust);body.connect(pan);gust.connect(pan);pan.connect(main);
+    return {source,low,body,gustFilter,gust,pan};
+   }
+   return {ac,main,voices:[textureVoice(291,false),textureVoice(823,false),textureVoice(1597,true)]};
+  }catch(e){ac.close().catch(()=>{});throw e;}
+ }
+ function setAudioParam(param,value,now,tau=.18){if(param&&Number.isFinite(value))param.setTargetAtTime(value,now,tau)}
+ function audioMaster(){
+  if(audio)setAudioParam(audio.main.gain,audioEnabled&&!document.hidden?Math.pow(Number(volumeControl.value)/100,1.5)*.75:0,audio.ac.currentTime,.08);
+ }
+ function overlapRatio(){
+  if(shapes.length!==2)return 0;
+  // Estimación de la intersección sobre una retícula; normalizada por la unión.
+  const a=overlapField(shapes[0].r),b=overlapField(shapes[1].r);let shared=0,union=0;
+  for(let y=7;y<H;y+=14)for(let x=7;x<W;x+=14){const p=a(x,y),q=b(x,y);shared+=Math.min(p,q);union+=Math.max(p,q)}
+  return union?clamp(shared/union,0,1):0;
+ }
+ function updateWindAudio(force=false){
+  if(!audio||!audioEnabled||document.hidden)return;
+  const ms=performance.now();if(!force&&ms-audioLast<110)return;audioLast=ms;
+  const now=audio.ac.currentTime,mode=mixControl.value;
+  wind.forEach((w,i)=>{
+   const v=audio.voices[i],energy=Math.tanh(w.speed/29),g=Math.tanh(Math.max(0,w.gust-w.speed)/24);
+   const a=w.dir*Math.PI/180,pulse=.5+.5*Math.sin(w.flow+Math.sin(w.phase*.41)),on=mode==='all'||mode===String(i);
+   setAudioParam(v.low.frequency,240+2500*energy,now);
+   setAudioParam(v.body.gain,on?(.08+.45*energy)*(1-.22*g+.22*g*pulse):0,now);
+   setAudioParam(v.gustFilter.frequency,480+1800*energy+1250*g,now);
+   setAudioParam(v.gust.gain,on?g*(.025+.23*pulse)*Math.max(.15,energy):0,now);
+   setAudioParam(v.pan.pan,clamp((i? .43:-.43)-.37*Math.sin(a),-.88,.88),now);
+  });
+  const third=audio.voices[2],overlap=overlapRatio(),enabled=Boolean(selected&4)&&(mode==='all'||mode==='third');
+  const e=(Math.tanh(wind[0].speed/29)+Math.tanh(wind[1].speed/29))*.5;
+  const interference=.5+.5*Math.sin(wind[0].phase-wind[1].phase);
+  setAudioParam(third.low.frequency,150+560*overlap+170*e,now);
+  setAudioParam(third.body.gain,enabled?overlap*(.25+.28*e):0,now);
+  setAudioParam(third.gustFilter.frequency,230+520*overlap,now);
+  setAudioParam(third.gust.gain,enabled?overlap*(.025+.13*interference):0,now);
+ }
+ function refreshAudioStatus(){
+  soundButton.setAttribute('aria-pressed',String(audioEnabled));soundButton.textContent=audioEnabled?'■ Silenciar sonido':'▷ Activar sonido';
+  soundStatus.textContent=audioEnabled?'Sonificación activa · '+(mixControl.value==='third'&&!(selected&4)?'activa la intersección para escuchar el tercer cuerpo.':'sigue la fecha y el movimiento de los mantos.'):'Sonificación de los datos · audífonos recomendados.';
+ }
+ soundButton.addEventListener('click',async()=>{
+  if(audioBusy)return;
+  if(audioEnabled){audioEnabled=false;audioMaster();refreshAudioStatus();return}
+  audioBusy=true;soundButton.disabled=true;
+  try{if(!audio)audio=buildWindAudio();await audio.ac.resume();audioEnabled=true;updateWindAudio(true);audioMaster();refreshAudioStatus()}
+  catch(e){audioEnabled=false;audioMaster();refreshAudioStatus();soundStatus.textContent='No se pudo activar el audio. Vuelve a intentarlo o usa otro navegador.';console.warn('Materia en fuga: audio',e)}
+  finally{audioBusy=false;soundButton.disabled=false}
+ });
+ volumeControl.addEventListener('input',audioMaster);
+ mixControl.addEventListener('change',()=>{if(mixControl.value==='third'&&!(selected&4)){selected|=4;refreshSelection()}updateWindAudio(true);refreshAudioStatus()});
+ document.addEventListener('visibilitychange',()=>{audioMaster();if(!document.hidden)updateWindAudio(true)});
+ window.addEventListener('pagehide',()=>{audioEnabled=false;audioMaster();refreshAudioStatus()});
+
 // Calendario: 14 fechas completas más una consulta actual independiente.
 let buttons=[];
 const monthNames=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
@@ -364,7 +463,7 @@ async function updateWeather(){
   console.warn('Materia en fuga: no se pudieron actualizar los datos',err);
  }finally{clearTimeout(timer);loading=false}
 }
-function refreshSelection(){[0,1].forEach(k=>$('vc-city'+k).setAttribute('aria-pressed',String(Boolean(selected&(1<<k)))));$('vc-third').setAttribute('aria-pressed',String(Boolean(selected&4)));draw()}
+function refreshSelection(){[0,1].forEach(k=>$('vc-city'+k).setAttribute('aria-pressed',String(Boolean(selected&(1<<k)))));$('vc-third').setAttribute('aria-pressed',String(Boolean(selected&4)));draw();updateWindAudio(true);refreshAudioStatus()}
 function selectCity(i){if(i===null)return;selected^=1<<i;refreshSelection()}
 [0,1].forEach(i=>$('vc-city'+i).addEventListener('click',()=>selectCity(i)));
 $('vc-third').addEventListener('click',()=>selectCity(2));
